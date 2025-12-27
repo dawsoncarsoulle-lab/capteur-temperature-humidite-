@@ -24,8 +24,8 @@ use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use esp_idf_svc::http::server::EspHttpServer;
 use esp_idf_svc::http::Method;
 
-const WIFI_SSID: &str = "Livebox-7B70";
-const WIFI_PASS: &str = "6wEdp5ayWVY6D2G6jD";
+const WIFI_SSID: &str = "0000";
+const WIFI_PASS: &str = "0000";
 
 struct MeteoData {
     temp: f32,
