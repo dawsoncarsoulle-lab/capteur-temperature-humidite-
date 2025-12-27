@@ -1,0 +1,46 @@
+[package]
+name = "capteur_temperature"
+version = "0.1.0"
+authors = ["ilona"]
+edition = "2021"
+resolver = "2"
+rust-version = "1.77"
+
+[[bin]]
+name = "capteur_temperature"
+harness = false
+
+[profile.release]
+opt-level = "s"
+
+[profile.dev]
+debug = true
+opt-level = "z"
+
+[features]
+default = ["std", "esp-idf-svc/native"]
+
+pio = ["esp-idf-svc/pio"]
+std = ["esp-idf-svc/binstart", "esp-idf-svc/std"]
+alloc = ["esp-idf-svc/alloc"]
+nightly = ["esp-idf-svc/nightly"]
+experimental = ["esp-idf-svc/experimental"]
+
+[dependencies]
+anyhow = "1"
+log = "0.4"
+# On active tout ce qu'il faut pour le Wi-Fi et le Serveur HTTP
+esp-idf-svc = { version = "0.51", features = ["critical-section", "std"] }
+embedded-svc = "0.28" # Indispensable pour configurer le Wi-Fi
+
+# --- ECRAN OLED ---
+ssd1306 = "0.9.0"
+embedded-graphics = "0.8.1"
+display-interface = "0.5"
+display-interface-i2c = "0.5"
+
+# --- CAPTEUR DHT ---
+dht-sensor = "0.2.1"
+
+[build-dependencies]
+embuild = { version = "0.33", features = ["espidf"] }
